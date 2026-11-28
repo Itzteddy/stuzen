@@ -4,7 +4,7 @@
   --muted: #77747e;
   --soft: #f8f7fa;
   --line: #e9e7ed;
-  --purple: #7654d9;
+  --purple: #0571E4;
   --font-body: "Inter", sans-serif;
   --font-display: "Sora", sans-serif;
 }
@@ -54,27 +54,72 @@ a:focus-visible {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
 .brand__logo {
-  width: 48px;
+  width: 52px;
   height: 48px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.brand__name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  color: #17243b;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.brand__wordmark {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.brand__accent {
+  background: linear-gradient(110deg, #1689f5 4%, #3155d9 96%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand__descriptor {
+  color: #26344c;
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .28em;
+}
+
+.footer-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+}
+
+.footer-brand__logo {
+  width: 38px;
+  height: 36px;
+  flex: 0 0 auto;
   object-fit: contain;
 }
 
-.brand__name,
-.footer-brand {
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
+.footer-brand__name {
+  gap: 3px;
 }
 
-.brand__name span,
-.footer-brand span {
-  font-weight: 400;
-  letter-spacing: .08em;
+.footer-brand__name .brand__wordmark {
+  font-size: 16px;
+}
+
+.footer-brand__name .brand__descriptor {
+  font-size: 6px;
+  letter-spacing: .27em;
 }
 
 .header-link {
@@ -312,6 +357,59 @@ a:focus-visible {
   margin: 0 auto;
 }
 
+.services-section {
+  padding: 112px 0;
+}
+
+.services-intro {
+  max-width: 520px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 48px;
+}
+
+.service-card {
+  min-height: 214px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: #d9d0f1;
+  box-shadow: 0 14px 36px rgba(38, 29, 59, .07);
+}
+
+.service-card__number {
+  color: var(--purple);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.service-card h3 {
+  margin: 23px 0 10px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.5;
+}
+
+.service-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
 .countdown-section {
   padding: 112px 0;
   background: var(--soft);
@@ -472,14 +570,105 @@ a:focus-visible {
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 12px;
   margin-top: 32px;
 }
 
 .social-links a {
   color: #77727d;
-  font-size: 10px;
-  transition: color .2s ease;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.social-link svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.social-link--instagram svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.social-link--instagram .social-icon__dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.social-link--instagram {
+  color: #c13584;
+}
+
+.social-link--facebook {
+  color: #1877f2;
+}
+
+.social-link--whatsapp {
+  color: #20a85a;
+}
+
+.social-links .social-link:hover {
+  transform: translateY(-3px);
+  border-color: currentColor;
+}
+
+.social-link--instagram:hover {
+  color: #c13584;
+  background: #fdf2f8;
+}
+
+.social-link--facebook:hover {
+  color: #1877f2;
+  background: #f1f6ff;
+}
+
+.social-link--whatsapp:hover {
+  color: #20a85a;
+  background: #effbf3;
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 10;
+  right: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 19px;
+  border-radius: 999px;
+  color: #fff;
+  background: #25d366;
+  box-shadow: 0 8px 26px rgba(22, 115, 58, .24);
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.whatsapp-float svg {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  color: #fff;
+  background: #1fbd5b;
+  box-shadow: 0 12px 30px rgba(22, 115, 58, .3);
 }
 
 .site-footer {
@@ -489,10 +678,6 @@ a:focus-visible {
   justify-content: space-between;
   gap: 18px;
   border-top: 1px solid var(--line);
-}
-
-.footer-brand {
-  font-size: 10px;
 }
 
 .footer-tagline,
@@ -554,12 +739,17 @@ a:focus-visible {
   }
 
   .brand__logo {
-    width: 40px;
+    width: 43px;
     height: 40px;
   }
 
-  .brand__name {
-    font-size: 10px;
+  .brand__wordmark {
+    font-size: 19px;
+  }
+
+  .brand__descriptor {
+    font-size: 7px;
+    letter-spacing: .25em;
   }
 
   .hero {
@@ -601,6 +791,21 @@ a:focus-visible {
   .countdown-section,
   .contact-section {
     padding: 82px 0;
+  }
+
+  .services-section {
+    padding: 82px 0;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .service-card {
+    min-height: 220px;
+    padding: 20px;
   }
 
   .countdown-layout,
@@ -647,6 +852,14 @@ a:focus-visible {
     padding: 24px 12px;
   }
 
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 0;
+  }
+
   .countdown__separator {
     font-size: 16px;
   }
@@ -669,6 +882,24 @@ a:focus-visible {
 
   .copyright {
     text-align: right;
+  }
+
+  .whatsapp-float {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .whatsapp-float span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

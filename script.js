@@ -24,7 +24,7 @@ function updateCountdown() {
   }
 
   const seconds = Math.floor(remaining / 1000);
-  timeValues.days.textContent = String(Math.floor(seconds / 86400)).padStart(3, "0");
+  timeValues.days.textContent = String(Math.floor(seconds / 86400)).padStart(3, "");
   timeValues.hours.textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
   timeValues.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
   timeValues.seconds.textContent = String(seconds % 60).padStart(2, "0");
